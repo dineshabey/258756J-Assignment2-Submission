@@ -1,8 +1,7 @@
-# Final report
+# Submission documentation
 
-- [PDF report](IT6512_Velocity_Controller_Report_V2.pdf)
-- [Editable Word report](IT6512_Velocity_Controller_Report_V2.docx)
+- [Final report (PDF)](258756J_Velocity_Controller_Report_V2.pdf)
+- [All tested screenshots (PDF)](all_tested_screenshots.pdf)
+- [System architecture](architecture.md)
 
-The report accompanies the simulation, source code and recorded evidence. See [experimental evidence](../Experimental_Evidence/README.md) and [demo video](../demo_video/README.md).
-
-[Back to main README](../README.md)
+[Simulation setup instructions](../README.md#run-the-simulation-in-proteus)
