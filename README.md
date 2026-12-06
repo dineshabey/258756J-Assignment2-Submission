@@ -7,8 +7,8 @@ A Proteus-based distributed DC motor velocity controller using two Arduino Uno b
 ## Demo and documentation
 
 - [Watch/download the recorded demonstration (MP4, Git LFS)](demo_video/demo_video_.mp4)
-- [Final technical report (PDF)](Documentation/IT6512_Velocity_Controller_Report_V2.pdf)
-- [Editable report (Word)](Documentation/IT6512_Velocity_Controller_Report_V2.docx)
+- [Final technical report (PDF)](Documentation/258756J_Velocity_Controller_Report_V2.pdf)
+- [All tested screenshots (PDF)](Documentation/all_tested_screenshots.pdf)
 - [Experimental evidence and graph reproduction](Experimental_Evidence/README.md)
 - [Final Proteus project](01_Proteus/I2C_Velocity_Controller_Integration.pdsprj)
 
@@ -58,12 +58,11 @@ The recorded PI experiment tracks positive and negative commands, including +150
 
 | Folder | Purpose |
 |---|---|
-| [01_Proteus](01_Proteus/README.md) | Final simulation, diagnostic projects and original run logs |
+| [01_Proteus](01_Proteus/) | Final integration simulation |
 | [02_Arduino](02_Arduino/README.md) | Production and experimental firmware |
 | [Documentation](Documentation/README.md) | Final Word/PDF report |
 | [Experimental_Evidence](Experimental_Evidence/README.md) | Raw logs, screenshots, Python analysis and graphs |
 | [demo_video](demo_video/README.md) | Recorded demonstration (Git LFS) |
-| [docs](docs/README.md) | Architecture and design references |
 
 ## Key file locations
 
@@ -72,8 +71,8 @@ All paths below are relative to the repository root. Click a path to open it on 
 | Deliverable | Repository-relative path |
 |---|---|
 | Demo video | [`demo_video/demo_video_.mp4`](demo_video/demo_video_.mp4) |
-| Final report (PDF) | [`Documentation/IT6512_Velocity_Controller_Report_V2.pdf`](Documentation/IT6512_Velocity_Controller_Report_V2.pdf) |
-| Editable report (Word) | [`Documentation/IT6512_Velocity_Controller_Report_V2.docx`](Documentation/IT6512_Velocity_Controller_Report_V2.docx) |
+| Screenshot evidence PDF | [`Documentation/all_tested_screenshots.pdf`](Documentation/all_tested_screenshots.pdf) |
+| Final report (PDF) | [`Documentation/258756J_Velocity_Controller_Report_V2.pdf`](Documentation/258756J_Velocity_Controller_Report_V2.pdf) |
 | Final Proteus simulation | [`01_Proteus/I2C_Velocity_Controller_Integration.pdsprj`](01_Proteus/I2C_Velocity_Controller_Integration.pdsprj) |
 | Master firmware | [`02_Arduino/master_i2c_gpio_integration/master_i2c_gpio_integration.ino`](02_Arduino/master_i2c_gpio_integration/master_i2c_gpio_integration.ino) |
 | Slave PI firmware | [`02_Arduino/slave_pi/slave_pi.ino`](02_Arduino/slave_pi/slave_pi.ino) |
@@ -86,22 +85,74 @@ All paths below are relative to the repository root. Click a path to open it on 
 | Performance graphs | [`Experimental_Evidence/Performance_Graphs/`](Experimental_Evidence/Performance_Graphs/) |
 | Python plotting script | [`Experimental_Evidence/Python_Analysis/plot_results.py`](Experimental_Evidence/Python_Analysis/plot_results.py) |
 | Experimental evidence guide | [`Experimental_Evidence/README.md`](Experimental_Evidence/README.md) |
-| Architecture notes | [`docs/architecture.md`](docs/architecture.md) |
+| Architecture notes | [`Documentation/architecture.md`](Documentation/architecture.md) |
 | System requirements | [`SYSTEM_REQUIREMENTS.md`](SYSTEM_REQUIREMENTS.md) |
 
-## Reproduce the simulation
+## Run the simulation in Proteus
 
-1. Install Proteus 8 with the compatible Arduino Uno model and Arduino IDE with the AVR Uno board core.
-2. Clone this private repository using an authorized GitHub account:
-   ```sh
-   git lfs install
-   git clone https://github.com/dineshabey/Distributed-Velocity-Control-System.git
-   cd Distributed-Velocity-Control-System
-   git lfs pull
-   ```
-3. Open and compile the [master](02_Arduino/master_i2c_gpio_integration/master_i2c_gpio_integration.ino) and [PI slave](02_Arduino/slave_pi/slave_pi.ino) sketches for Arduino Uno. Export compiled binaries; select the HEX **without** bootloader.
-4. Open the final integration project in Proteus. Stop simulation and set each Arduino's Upload Hex File property to its corresponding exported HEX; use local paths if necessary (16 MHz, serial 9600 baud).
-5. Run the simulation, vary RV1 and SW1, and observe SP, PV, PWM and I2C status. Use the scripted master for timed tracking/fault tests instead of the manual master when reproducing those experiments.
+### 1. Install and prepare the software
+
+- Install Proteus 8 Professional with Arduino simulation support.
+- Install the compatible Arduino UNO V4 model used by this project (The Engineering Projects); if the model is missing, install its compatible library/model using the provider's instructions.
+- Install Arduino IDE with Arduino AVR Boards support (Arduino Uno).
+- Download and extract the submission locally, or clone it using Git LFS:
+
+```sh
+git lfs install
+git clone https://github.com/dineshabey/258756J-Assignment2-Submission.git
+cd 258756J-Assignment2-Submission
+git lfs pull
+```
+
+### 2. Prepare the firmware HEX files
+
+The final Master and PI Slave HEX files are not included in this GitHub snapshot. Generate them before opening the simulation.
+
+1. Open [master_i2c_gpio_integration.ino](02_Arduino/master_i2c_gpio_integration/master_i2c_gpio_integration.ino) in Arduino IDE.
+2. Select **Tools → Board → Arduino AVR Boards → Arduino Uno**.
+3. Select **Sketch → Export Compiled Binary**. Locate the generated `master_i2c_gpio_integration.ino.hex` in the sketch's build directory.
+4. Repeat for [slave_pi.ino](02_Arduino/slave_pi/slave_pi.ino), producing `slave_pi.ino.hex`.
+5. Use the HEX file **without** `with_bootloader` in its name. If the extracted submission already contains the matching HEX files, use those instead.
+
+### 3. Open the existing Proteus project
+
+1. Open the `01_Proteus` folder in File Explorer.
+2. Double-click [I2C_Velocity_Controller_Integration.pdsprj](01_Proteus/I2C_Velocity_Controller_Integration.pdsprj).
+3. Open the **Schematic Capture** tab and ensure simulation is stopped.
+
+### 4. Load Master and Slave firmware
+
+| Board | Source folder | Program file to select |
+|---|---|---|
+| MASTER (ARD1) | `02_Arduino/master_i2c_gpio_integration/` | `master_i2c_gpio_integration.ino.hex` |
+| SLAVE (ARD2) | `02_Arduino/slave_pi/` | `slave_pi.ino.hex` |
+
+For each board:
+
+1. Double-click the Arduino UNO component in the schematic (or right-click → Edit Properties).
+2. Locate **Upload Hex File** (called **Program File** on some models).
+3. Click the folder/browse icon and select the corresponding HEX generated in Step 2. Do not select the `.ino` source or the other board's HEX.
+4. Set **Clock Frequency = 16 MHz**. For the UNO V4 monitor, set **Built-in serial monitor = YES**, **Monitor baud rate = 9600**, and **Open the monitor window at Run = YES**, if these properties are available.
+5. Click **OK**. Repeat for the other board and save the project. No wiring changes are needed.
+
+### 5. Start and verify
+
+1. Click the **Run/Play** button in Proteus.
+2. Set RV1 to 20% for approximately 50 RPM; use SW1 to choose the direction.
+3. Increase RV1 to 60% for a 150 RPM setpoint and allow the motor to settle.
+4. Check LCD SP (setpoint), PV (measured velocity), D (PWM command 0–255), and I2C:OK.
+5. Test reverse direction (for example 40% RV1 gives approximately -100 RPM in reverse). Set RV1 to zero to stop.
+6. If instrument windows are hidden, minimize the serial monitor windows and select the Digital Oscilloscope and I2C Debugger from Proteus's Debug menu while running, where available.
+
+For timed tracking/watchdog experiments, compile the [scripted master](02_Arduino/master_scripted_test/master_scripted_test.ino) instead of the manual master; keep the PI slave. Restore the manual master HEX for ordinary RV1/SW1 operation.
+
+### Troubleshooting
+
+- Missing HEX: re-export for Arduino Uno and browse to the actual local file.
+- Missing UNO model: install the compatible UNO V4 simulation model.
+- LCD shows a fixed setpoint: confirm the manual Master HEX is loaded, not the scripted test.
+- Motor does not respond: check both firmware selections, I2C status, and serial monitor output. Preserve the supplied wiring.
+- Demo video is a small text file: run `git lfs pull` in a Git clone.
 
 ### Regenerate graphs
 
