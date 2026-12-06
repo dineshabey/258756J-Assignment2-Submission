@@ -9,6 +9,6 @@ git lfs install
 git lfs pull
 ```
 
-Play the downloaded MP4 using a local media player. Access requires permission to the private repository.
+Play the downloaded MP4 using a local media player.
 
 [Back to main README](../README.md)
