@@ -9,8 +9,9 @@
 
 - [Scripted master](master_scripted_test/master_scripted_test.ino): timed step, direction and fault tests.
 - [P-only](slave_p_only/slave_p_only.ino), [second PI trial](slave_pi_trial2/slave_pi_trial2.ino), [open loop](slave_open_loop/slave_open_loop.ino): comparison experiments.
-- Remaining sketches are staged LCD, input, communication or environment diagnostics, not the final firmware pair.
 
-Compile each sketch separately in Arduino IDE for Uno, then export the non-bootloader HEX. Generated build directories may be ignored; regenerate them locally. Do not move or rename sketch directories unnecessarily.
+Compile each sketch separately in Arduino IDE for Uno, then export the non-bootloader HEX. The final Master and PI Slave HEX files are not tracked in this snapshot; generate them locally. Do not move or rename sketch directories unnecessarily.
+
+[Detailed Proteus setup](../README.md#run-the-simulation-in-proteus)
 
 [Back to main README](../README.md)
